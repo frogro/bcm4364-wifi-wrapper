@@ -293,7 +293,7 @@ maybe_upgrade_kernel(){
 }
 
 chip_present(){
-  if lspci -nn | grep -qi '14e4:4464'; then
+  if lspci -nn | grep -i '14e4:4464' >/dev/null; then
     return 0
   else
     if (( DRY_RUN==1 )); then
